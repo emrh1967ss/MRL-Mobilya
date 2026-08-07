@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MRL Mobilya | Özel Ölçü Mobilya</title>
+
+    <meta name="description"
+          content="MRL Mobilya - Sultanbeyli / İstanbul. Özel ölçü mobilya, mutfak, gardırop, vestiyer ve ahşap işleri.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #201e1b;
+            background: #f4f0e8;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #191817;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #cda96f;
+            margin-top: -5px;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .menu a {
+            font-size: 14px;
+            color: #f4f4f4;
+            transition: .2s;
+        }
+
+        .menu a:hover {
+            color: #cda96f;
+        }
+
+        .nav-whatsapp {
+            padding: 11px 20px;
+            border: 1px solid #cda96f;
+            color: white;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-whatsapp:hover {
+            background: #cda96f;
+            color: #191817;
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 680px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+
+            /* 1. FOTOĞRAFI BURAYA KOY:
+               images/kapak.jpg */
+            background-image: url("images/kapak.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg,
+                rgba(0,0,0,.82) 0%,
+                rgba(0,0,0,.60) 45%,
+                rgba(0,0,0,.25) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 90px 0;
+            max-width: 760px;
+        }
+
+        .hero-small,
+        .section-label {
+            color: #cda96f;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #d6b77f;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            color: #eee;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 23px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #cda96f;
+            color: #191817;
+        }
+
+        .btn-primary:hover {
+            background: #e0c28e;
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255,255,255,.7);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #191817;
+        }
+
+        /* ================= GENEL ================= */
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(34px, 4vw, 52px);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 span {
+            color: #c49c61;
+        }
+
+        .section-heading > p:last-child {
+            color: #777;
+        }
+
+        /* ================= HİZMETLER ================= */
+
+        .services {
+            background: #fff;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            padding: 32px 25px;
+            background: #f4f0e8;
+            border: 1px solid #e6dfd3;
+            min-height: 230px;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* ================= GALERİ ================= */
+
+        .gallery {
+            background: #eee9df;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            height: 270px;
+            overflow: hidden;
+            background: #d8d1c5;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ================= MRL TANITIM ================= */
+
+        .about-intro {
+            background: #fff;
+            padding: 110px 0;
+        }
+
+        .about-intro-container {
+            width: min(1000px, 92%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 360px;
+            background: #f3eee5;
+            padding: 35px;
+        }
+
+        .about-logo img {
+            width: 100%;
+            max-width: 360px;
+            max-height: 330px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: clamp(38px, 5vw, 62px);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .intro-big {
+            font-size: 31px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: #292622;
+        }
+
+        .intro-description {
+            color: #777;
+            max-width: 580px;
+            margin: 24px 0 30px;
+        }
+
+        .about-button {
+            display: inline-block;
+            background: #191817;
+            color: white;
+            padding: 14px 24px;
+            font-weight: 700;
+        }
+
+        .about-button:hover {
+            background: #cda96f;
+            color: #191817;
+        }
+
+        /* ================= HAKKIMIZDA ================= */
+
+        .about {
+            background: #f4f0e8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(34px, 4vw, 50px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .about-content h2 span {
+            color: #c49c61;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .about-features div {
+            background: white;
+            padding: 14px;
+            font-size: 14px;
+        }
+
+        .about-features strong {
+            color: #b18a54;
+            margin-right: 7px;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            background: #191817;
+            color: white;
+            padding: 95px 0;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 750px;
+        }
+
+        .cta h2 {
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .cta h2 span {
+            display: block;
+            color: #d2af76;
+        }
+
+        .cta p:not(.section-label) {
+            color: #c8c5c0;
+            margin-bottom: 28px;
+        }
+
+        /* ================= İLETİŞİM ================= */
+
+        .contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            background: #f4f0e8;
+            padding: 25px;
+        }
+
+        .contact-card > span {
+            font-size: 25px;
+        }
+
+        .contact-card small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .contact-card strong {
+            font-size: 16px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: #191817;
+            color: white;
+            padding-top: 55px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 45px;
+        }
+
+        .footer-content p {
+            color: #aaa;
+            margin-top: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #cda96f;
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        /* ================= WHATSAPP ================= */
+
+        .whatsapp-float {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.25);
+            z-index: 999;
+        }
+
+        /* ================= MOBİL ================= */
+
+        @media (max-width: 900px) {
+            .menu {
+                display: none;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 76px;
+                background: #191817;
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .menu.open {
+                display: flex;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-whatsapp {
+                margin-left: auto;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-intro-container,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-logo {
+                min-height: 280px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero {
+                min-height: 620px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-text {
+                font-size: 16px;
+            }
+
+            .service-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+        <div class="container nav">
+
+            <a href="#anasayfa" class="logo">
+                MRL
+                <span>MOBİLYA</span>
+            </a>
+
+            <nav class="menu" id="menu">
+                <a href="#anasayfa">Ana Sayfa</a>
+                <a href="#hizmetler">Hizmetler</a>
+                <a href="#galeri">Galeri</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+
+            <a class="nav-whatsapp"
+               href="https://wa.me/905353453591"
+               target="_blank">
+                WhatsApp
+            </a>
+
+            <button class="menu-button" id="menuButton" aria-label="Menüyü aç">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero" id="anasayfa">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+
+                <p class="hero-small">
+                    İSTANBUL • SULTANBEYLİ
+                </p>
+
+                <h1>
+                    Hayalinizdeki Mobilyayı
+                    <span>Gerçeğe Dönüştürüyoruz.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Yaşam alanlarınıza özel ölçü ve tasarımla;
+                    mutfak, gardırop, vestiyer, dolap ve ahşap
+                    işlerinizde profesyonel çözümler sunuyoruz.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="https://wa.me/905353453591"
+                       target="_blank"
+                       class="btn btn-primary">
+                        WhatsApp'tan Teklif Al
+                    </a>
+
+                    <a href="#galeri" class="btn btn-secondary">
+                        Yaptığımız İşler
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= HİZMETLER ================= -->
+
+        <section class="services section" id="hizmetler">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-label">
+                        HİZMETLERİMİZ
+                    </p>
+
+                    <h2>
+                        İhtiyacınıza Özel
+                        <span>Mobilya Çözümleri</span>
+                    </h2>
+
+                    <p>
+                        Ölçünüzü alıyor, ihtiyacınızı dinliyor ve
+                        yaşam alanınıza uygun mobilyayı tasarlıyoruz.
+                    </p>
+
+                </div>
+
+
+                <div class="service-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon">🍽️</div>
+                        <h3>Mutfak & Dolap</h3>
+                        <p>
+                            Mutfağınıza uygun ölçü ve tasarımla
+                            kullanışlı ve şık çözümler.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">🚪</div>
+                        <h3>Gardırop & Vestiyer</h3>
+                        <p>
+                            Alanınıza göre tasarlanan gardırop,
+                            vestiyer ve depolama çözümleri.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">🪚</div>
+                        <h3>Özel Ölçü Mobilya</h3>
+                        <p>
+                            Standart ürünlerle sınırlı kalmadan,
+                            istediğiniz ölçüde özel üretim.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">🪵</div>
+                        <h3>Kapı & Ahşap İşleri</h3>
+                        <p>
+                            Ahşap detaylar, kapılar ve yaşam alanınıza
+                            özel ahşap uygulamalar.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= GALERİ ================= -->
+
+        <section class="gallery section" id="galeri">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-label">
+                        ÇALIŞMALARIMIZ
+                    </p>
+
+                    <h2>
+                        Yaptığımız
+                        <span>İşlerden Örnekler</span>
+                    </h2>
+
+                    <p>
+                        MRL Mobilya tarafından hazırlanan özel üretim çalışmalar.
+                    </p>
+
+                </div>
+
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-item">
+                        <img src="images/11.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/13.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/18.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/20.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/21.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/23.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="images/24.jpeg"
+                             alt="MRL Mobilya özel üretim">
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= MRL MOBİLYA TANITIM ================= -->
+
+        <section class="about-intro">
+
+            <div class="about-intro-container">
+
+                <div class="about-logo">
+
+                    <!-- 2. FOTOĞRAF / MRL LOGOSU -->
+                    <img src="images/mrl-logo.png"
+                         alt="MRL Mobilya Logo">
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <p class="section-label">
+                        MRL MOBİLYA
+                    </p>
+
+                    <h2>
+                        <strong>MRLMOBİLYA</strong>
+                    </h2>
+
+                    <p class="intro-big">
+                        Hayal edin.
+                    </p>
+
+                    <p class="intro-big">
+                        Birlikte tasarlayalım.
+                    </p>
+
+                    <p class="intro-description">
+                        İhtiyaçlarınıza ve zevkinize özel mobilyalar tasarlıyor,
+                        kaliteli işçilikle hayata geçiriyoruz.
+                    </p>
+
+                    <a href="#iletisim" class="about-button">
+                        Bize Ulaşın
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= HAKKIMIZDA ================= -->
+
+        <section class="about section" id="hakkimizda">
+
+            <div class="container about-grid">
+
+                <div class="about-content">
+
+                    <p class="section-label">
+                        MRL MOBİLYA
+                    </p>
+
+                    <h2>
+                        Evinize Değer Katan
+                        <span>Özel Tasarımlar</span>
+                    </h2>
+
+                    <p>
+                        MRL Mobilya olarak müşterilerimizin ihtiyaçlarını
+                        dinliyor, mekanın ölçülerine ve kullanım amacına
+                        uygun mobilyalar tasarlıyoruz.
+                    </p>
+
+                    <p>
+                        Bizim için her proje farklıdır. Hazır çözümler
+                        yerine size ve yaşam alanınıza özel üretim yapıyoruz.
+                    </p>
+
+                </div>
+
+
+                <div class="about-features">
+
+                    <div>
+                        <strong>✓</strong>
+                        Özel ölçü üretim
+                    </div>
+
+                    <div>
+                        <strong>✓</strong>
+                        Modern tasarım
+                    </div>
+
+                    <div>
+                        <strong>✓</strong>
+                        Özenli işçilik
+                    </div>
+
+                    <div>
+                        <strong>✓</strong>
+                        Müşteri memnuniyeti
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= CTA ================= -->
+
+        <section class="cta">
+
+            <div class="container cta-content">
+
+                <p class="section-label">
+                    HAYALİNİZDEKİ MOBİLYA
+                </p>
+
+                <h2>
+                    Aklınızdaki Tasarımı
+                    <span>Birlikte Gerçeğe Dönüştürelim.</span>
+                </h2>
+
+                <p>
+                    Ölçünüzü ve istediğiniz modeli bize gönderin.
+                    Size özel çözüm için iletişime geçelim.
+                </p>
+
+                <a href="https://wa.me/905353453591"
+                   target="_blank"
+                   class="btn btn-primary">
+                    WhatsApp'tan Bize Ulaşın
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- ================= İLETİŞİM ================= -->
+
+        <section class="contact section" id="iletisim">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-label">
+                        İLETİŞİM
+                    </p>
+
+                    <h2>
+                        Projenizi
+                        <span>Konuşalım</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <a href="tel:+905353453591"
+                       class="contact-card">
+
+                        <span>📞</span>
+
+                        <div>
+                            <small>TELEFON</small>
+                            <strong>0535 345 35 91</strong>
+                        </div>
+
+                    </a>
+
+
+                    <a href="https://wa.me/905353453591"
+                       target="_blank"
+                       class="contact-card">
+
+                        <span>💬</span>
+
+                        <div>
+                            <small>WHATSAPP</small>
+                            <strong>Mesaj Gönder</strong>
+                        </div>
+
+                    </a>
+
+
+                    <div class="contact-card">
+
+                        <span>📍</span>
+
+                        <div>
+                            <small>HİZMET BÖLGESİ</small>
+                            <strong>Sultanbeyli / İstanbul</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="#anasayfa" class="logo">
+                    MRL
+                    <span>MOBİLYA</span>
+                </a>
+
+                <p>
+                    Özel ölçü mobilya ve kişiye özel tasarımlar.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#hizmetler">Hizmetler</a>
+                <a href="#galeri">Galeri</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#iletisim">İletişim</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 MRL Mobilya. Tüm hakları saklıdır.
+        </div>
+
+    </footer>
+
+
+    <!-- SABİT WHATSAPP -->
+
+    <a class="whatsapp-float"
+       href="https://wa.me/905353453591"
+       target="_blank"
+       aria-label="WhatsApp">
+        💬
+    </a>
+
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const menu = document.getElementById("menu");
+
+        menuButton.addEventListener("click", function () {
+            menu.classList.toggle("open");
+        });
+
+        document.querySelectorAll(".menu a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                menu.classList.remove("open");
+            });
+        });
+    </script>
+
+</body>
+</html>
